@@ -69,7 +69,7 @@ def preprocessing(a):
     # 6. Cân bằng ánh sáng cục bộ (CLAHE) để làm rõ chi tiết đốm bệnh khi chụp thiếu sáng
     lab = cv2.cvtColor(cropped, cv2.COLOR_BGR2LAB)
     l, a_chan, b_chan = cv2.split(lab)
-    clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
+    clahe = cv2.createCLAHE(clipLimit=1.0, tileGridSize=(8, 8))
     l = clahe.apply(l)
     enhanced = cv2.cvtColor(cv2.merge((l, a_chan, b_chan)), cv2.COLOR_LAB2BGR)
 
